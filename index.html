@@ -162,6 +162,11 @@
         .panel p, .panel ol { color: var(--muted); margin-bottom: 0; }
         .panel ol { padding-left: 22px; }
         .panel li::marker { color: var(--red); }
+        #feature-list .panel h3::before {
+            content: "•";
+            color: var(--red);
+            margin-right: 10px;
+        }
         .release { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
         footer {
             margin-top: 48px;
@@ -249,12 +254,78 @@
             </div>
         </section>
 
+        <section id="download-legacy" hidden>
+            <h2><span class="accent">//</span> Release center</h2>
+            <div class="panel release">
+                <div>
+                    <span class="module-id">PLATFORM: WINDOWS 10/11</span>
+                    <h3>TEAM eDRa · RF Online Tools</h3>
+                    <p>View available farming tools and multi-login builds and release notes.</p>
+                </div>
+                <!-- Replace USERNAME and REPOSITORY with your GitHub details. -->
+                <a class="btn btn-primary"
+                   href="https://discord.gg/F2nvpdKRwG">
+                    [ Latest Release ]
+                </a>
+            </div>
+        </section>
+
+        <section id="feature-list">
+            <h2><span class="accent">//</span> Features</h2>
+            <div class="panel">
+                <h3>Bot Mode</h3>
+                <p>Enables automatic targeting and the combat loop for continuous farming.</p>
+
+                <h3>Auto Loot</h3>
+                <p>Automatically collects loot while the bot is running.</p>
+
+                <h3>Auto Animus</h3>
+                <p>Automatically uses the Animus skill at timed intervals.</p>
+
+                <h3>Auto Target CB</h3>
+                <p>Automatically selects targets for a more continuous combat flow.</p>
+
+                <h3>Lock Spot</h3>
+                <p>Sets a farming area or position anchor for the bot to follow.</p>
+
+                <h3>Normal Attack</h3>
+                <p>Continues basic attacks against the selected target.</p>
+
+                <h3>Tab Target</h3>
+                <p>Quickly switches targets using Tab targeting.</p>
+
+                <h3>Party Target</h3>
+                <p>Targets based on the party target using a shortcut command.</p>
+
+                <h3>Guild Target</h3>
+                <p>Targets based on the guild target for more controlled farming.</p>
+
+                <h3>Race Target</h3>
+                <p>Targets based on the character's selected race.</p>
+
+                <h3>Revive</h3>
+                <p>Includes normal, disabled, and automatic revive modes.</p>
+
+                <h3>Skill After Revive</h3>
+                <p>Automatically resumes the configured skill after revival.</p>
+
+                <h3>F-Keys</h3>
+                <p>Automates F1 through F10 actions with timing control.</p>
+
+                <h3>No Delay</h3>
+                <p>Reduces the loot pickup delay for faster collection.</p>
+
+                <h3>Cut Skill</h3>
+                <p>Adjusts attack speed for faster combat actions.</p>
+            </div>
+        </section>
+
         <section id="download">
             <h2><span class="accent">//</span> Release center</h2>
             <div class="panel release">
                 <div>
-                    <span class="module-id">PLATFORM: WINDOWS</span>
-                    <h3>TEAM eDRa · RF Online Tools</h3>
+                    <span class="module-id">PLATFORM: WINDOWS 10/11</span>
+                    <h3>TEAM eDRa - RF Online Tools</h3>
                     <p>View available farming tools and multi-login builds and release notes.</p>
                 </div>
                 <!-- Replace USERNAME and REPOSITORY with your GitHub details. -->
@@ -297,6 +368,8 @@
 
         window.matchMedia("(min-width: 761px)").addEventListener("change", closeMenu);
         document.querySelector("#year").textContent = new Date().getFullYear();
+        document.querySelector(".footer-inner > span").innerHTML =
+            document.querySelector(".footer-inner > span").innerHTML.replace("Developer", "Developer &lt;/&gt;");
     </script>
 </body>
 </html>
